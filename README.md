@@ -1,5 +1,13 @@
 # LeadOS
 
+[![CI](https://github.com/rajak73/LeadOS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rajak73/LeadOS/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-PostgreSQL-2D3748?logo=prisma&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+
 A CRM for one company and its sales team. It covers leads, contacts, a deals pipeline,
 tasks, notes, AI lead scoring and simple automation.
 
