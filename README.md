@@ -8,6 +8,8 @@
 ![Prisma](https://img.shields.io/badge/Prisma-PostgreSQL-2D3748?logo=prisma&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 
+📐 **Architecture:** see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for diagrams, the data model and key design decisions.
+
 A CRM for one company and its sales team. It covers leads, contacts, a deals pipeline,
 tasks, notes, AI lead scoring and simple automation.
 
