@@ -7,6 +7,8 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-PostgreSQL-2D3748?logo=prisma&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+[![CodeQL](https://github.com/rajak73/LeadOS/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/rajak73/LeadOS/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/rajak73/LeadOS/badge)](https://securityscorecards.dev/viewer/?uri=github.com/rajak73/LeadOS)
 
 A CRM for one company and its sales team. It covers leads, contacts, a deals pipeline,
 tasks, notes, AI lead scoring and simple automation.
