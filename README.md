@@ -10,6 +10,8 @@
 [![CodeQL](https://github.com/rajak73/LeadOS/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/rajak73/LeadOS/actions/workflows/codeql.yml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/rajak73/LeadOS/badge)](https://securityscorecards.dev/viewer/?uri=github.com/rajak73/LeadOS)
 
+📐 **Architecture:** see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for diagrams, the data model and key design decisions.
+
 A CRM for one company and its sales team. It covers leads, contacts, a deals pipeline,
 tasks, notes, AI lead scoring and simple automation.
 
