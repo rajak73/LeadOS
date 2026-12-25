@@ -12,8 +12,10 @@
 
 📐 **Architecture:** see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for diagrams, the data model and key design decisions.
 
-A CRM for one company and its sales team. It covers leads, contacts, a deals pipeline,
-tasks, notes, AI lead scoring and simple automation.
+A CRM for one company and its sales team, built around Instagram: DMs and comments land in a
+shared inbox, an AI assistant answers them and saves the customer's name and phone number as a
+lead. It also covers contacts, a deals pipeline, tasks, notes, AI lead scoring and simple
+automation. One deployment serves one company (it is not multi-tenant).
 
 - **Backend:** Node.js 22, Express 5 and TypeScript, with Prisma on PostgreSQL
 - **Frontend:** React 19 (Vite), Tailwind CSS v4, TanStack Query and Radix UI
@@ -22,14 +24,17 @@ tasks, notes, AI lead scoring and simple automation.
 
 ## Features
 
+- **Instagram inbox:** DMs and post comments in one place, with AI replies (automatic, as
+  drafts to approve, or off) that ask for the customer's name and phone number and save them to
+  the lead. Replies follow the language the customer writes in, e.g. Hindi or Hinglish.
 - **Leads:** search and filters, bulk actions, CSV import and export, and converting a lead
   into a contact and a deal
 - **Contacts**
 - **Pipelines:** a drag-and-drop kanban board, several pipelines, and custom stages
 - **Tasks:** due dates, reminders and priorities, grouped into Overdue, Today and Upcoming
 - **Notes and activity:** a timeline on every lead, contact and deal
-- **AI lead scoring:** uses OpenAI `gpt-4o-mini`. Without an API key it falls back to a
-  built-in rules scorer, and no data leaves your server.
+- **AI lead scoring:** uses Gemini, Groq or OpenAI, whichever key is set. Without a key it
+  falls back to a built-in rules scorer, and no data leaves your server.
 - **Workflows:** automation in three steps: _when_ something happens, _only if_ conditions
   match, _then_ do something. Actions: change status, assign (to a person or round robin),
   add a tag, create a task, notify, rescore, or call a webhook.
