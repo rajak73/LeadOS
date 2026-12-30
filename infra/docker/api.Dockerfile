@@ -5,7 +5,7 @@
 
 FROM node:22-slim AS base
 ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH
-# Prisma's query engine needs OpenSSL.
+# Prisma's schema engine (migrations) needs OpenSSL.
 RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
  && corepack enable
@@ -20,16 +20,17 @@ COPY apps/web/package.json ./apps/web/package.json
 COPY prisma ./prisma
 RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY . .
-RUN pnpm --filter @leados/api exec prisma generate --schema=../../prisma/schema.prisma \
+# The generated Prisma client (apps/api/src/generated) is bundled into the API build.
+RUN pnpm --filter @leados/api exec prisma generate --config=../../prisma.config.ts \
  && pnpm --filter @leados/shared build \
  && pnpm --filter @leados/web build \
  && pnpm --filter @leados/api build
-# Self-contained production install of the API (no dev dependencies).
+# Self-contained production install of the API (no dev dependencies), plus what
+# `prisma migrate deploy` needs at start-up: the schema, the migrations and prisma.config.ts.
 RUN pnpm --filter @leados/api deploy --prod --ignore-scripts /out \
- && cp -r prisma /out/prisma \
- && cp -r apps/web/dist /out/web \
- && cd /out && node node_modules/prisma/build/index.js generate --schema=prisma/schema.prisma \
- && rm -rf /out/src /out/tests /out/*.config.ts /out/tsconfig.json
+ && rm -rf /out/src /out/tests /out/*.config.ts /out/tsconfig.json \
+ && cp -r prisma prisma.config.ts /out/ \
+ && cp -r apps/web/dist /out/web
 
 # ── Runtime ──────────────────────────────────────────────────────────────────
 FROM base AS runtime

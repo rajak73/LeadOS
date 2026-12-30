@@ -1,5 +1,4 @@
 import crypto from 'node:crypto';
-import type { Prisma } from '@prisma/client';
 import type {
   AiReplyPreview,
   CommentListQuery,
@@ -20,6 +19,7 @@ import type {
   TestAutoReplyInput,
   UpdateConversationInput,
 } from '@leados/shared';
+import type { Prisma } from '../../generated/prisma/client.js';
 import type { Actor } from '../../lib/auth.js';
 import { conflict, notFound } from '../../lib/errors.js';
 import { pageMeta } from '../../lib/http.js';

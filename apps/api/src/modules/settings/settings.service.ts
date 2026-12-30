@@ -1,5 +1,5 @@
 import type { AppSettings as AppSettingsDto, UpdateSettingsInput } from '@leados/shared';
-import type { AppSettings } from '@prisma/client';
+import type { AppSettings } from '../../generated/prisma/client.js';
 import { fieldError } from '../../lib/errors.js';
 import { prisma, type Tx } from '../../lib/prisma.js';
 import { isValidTimeZone } from '../../lib/time.js';

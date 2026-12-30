@@ -33,4 +33,5 @@ pnpm-debug.log*
 # prisma local
 prisma/*.db
 prisma/data/
+apps/api/src/generated/
 apps/api/tests/.tmp/

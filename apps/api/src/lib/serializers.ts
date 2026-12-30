@@ -1,7 +1,6 @@
 // Maps database rows to the response types in packages/shared/src/types.ts.
 // Only these functions shape API output, so secrets (passwordHash, tokenHash) can never leak.
 
-import type { Prisma } from '@prisma/client';
 import type {
   Activity,
   ActivityType,
@@ -46,6 +45,7 @@ import type {
   WorkflowRunStatus,
   WorkflowTrigger,
 } from '@leados/shared';
+import type { Prisma } from '../generated/prisma/client.js';
 import { fullName } from './labels.js';
 import type { Tx } from './prisma.js';
 

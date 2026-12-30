@@ -1,5 +1,5 @@
-import { Prisma, type IgConversation } from '@prisma/client';
 import type { IgAttachment } from '@leados/shared';
+import { Prisma, type IgConversation } from '../../generated/prisma/client.js';
 import { decryptSecret } from '../../lib/crypto.js';
 import { logger } from '../../lib/logger.js';
 import { withLock } from '../../lib/lock.js';

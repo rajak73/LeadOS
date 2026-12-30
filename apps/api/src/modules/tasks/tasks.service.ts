@@ -1,4 +1,3 @@
-import type { Prisma } from '@prisma/client';
 import type {
   CreateTaskInput,
   PageMeta,
@@ -7,6 +6,7 @@ import type {
   TaskPriority,
   UpdateTaskInput,
 } from '@leados/shared';
+import type { Prisma } from '../../generated/prisma/client.js';
 import { recordActivity } from '../../lib/activity.js';
 import type { Actor } from '../../lib/auth.js';
 import { type DomainEvent, emitAll } from '../../lib/events.js';

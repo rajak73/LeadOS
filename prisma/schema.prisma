@@ -9,17 +9,17 @@
 // - Prisma `String` maps to Postgres `text`, so long text needs no `@db.Text`.
 // - Money is `Float` (double precision); values are display amounts, not ledger entries.
 
+// The client is generated into apps/api (gitignored) and bundled into the API build.
 generator client {
-  provider = "prisma-client-js"
+  provider            = "prisma-client"
+  output              = "../apps/api/src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
 }
 
+// Connection URLs live in prisma.config.ts (migrations) and apps/api/src/lib/prisma.ts (runtime).
 datasource db {
-  provider  = "postgresql"
-  // Runtime connection. On Neon this is the pooled ("-pooler") connection string.
-  url       = env("DATABASE_URL")
-  // Direct (non-pooled) connection used by `prisma migrate`. Optional for the app: the API and
-  // the scripts default it to DATABASE_URL when it isn't set.
-  directUrl = env("DATABASE_DIRECT_URL")
+  provider = "postgresql"
 }
 
 // ─── Settings ────────────────────────────────────────────────────────────────

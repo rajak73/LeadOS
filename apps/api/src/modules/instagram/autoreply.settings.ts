@@ -1,5 +1,5 @@
-import type { AutoReplySettings as AutoReplySettingsRow } from '@prisma/client';
 import type { AutoReplySettings, UpdateAutoReplySettingsInput } from '@leados/shared';
+import type { AutoReplySettings as AutoReplySettingsRow } from '../../generated/prisma/client.js';
 import { conflict } from '../../lib/errors.js';
 import { prisma } from '../../lib/prisma.js';
 import { toAutoReplySettings } from '../../lib/serializers.js';

@@ -1,4 +1,3 @@
-import type { Prisma } from '@prisma/client';
 import type {
   CreatePipelineInput,
   Pipeline,
@@ -6,6 +5,7 @@ import type {
   StageInput,
   UpdatePipelineInput,
 } from '@leados/shared';
+import type { Prisma } from '../../generated/prisma/client.js';
 import { conflict, fieldError, notFound } from '../../lib/errors.js';
 import { lockTx, prisma, type Tx } from '../../lib/prisma.js';
 import { dealInclude, toDeal } from '../../lib/serializers.js';

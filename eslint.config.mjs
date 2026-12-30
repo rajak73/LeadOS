@@ -22,6 +22,7 @@ export default tseslint.config(
       '**/node_modules/**',
       '**/.turbo/**',
       'prisma/migrations/**',
+      'apps/api/src/generated/**',
     ],
   },
   js.configs.recommended,
