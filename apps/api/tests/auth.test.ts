@@ -304,3 +304,14 @@ describe('profile', () => {
     await refresh(member.cookie).expect(401);
   });
 });
+
+describe('security headers', () => {
+  it('lets Instagram images load from https while scripts and connections stay on our origin', async () => {
+    const res = await request(app).get('/api/health').expect(200);
+    const csp = String(res.headers['content-security-policy']);
+    expect(csp).toContain("img-src 'self' data: https:");
+    expect(csp).toContain("script-src 'self'");
+    expect(csp).toContain("connect-src 'self'");
+    expect(csp).toContain("frame-ancestors 'none'");
+  });
+});
