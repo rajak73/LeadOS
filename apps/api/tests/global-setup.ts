@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import { PrismaClient } from '@prisma/client';
 import type { TestProject } from 'vitest/node';
+import { createPrismaClient } from '../src/lib/prisma-client.js';
 import { SCHEMA_PREFIX, TEST_DATABASE_URL, testDatabaseName, urlForDatabase } from './db.js';
 
 declare module 'vitest' {
@@ -17,7 +17,7 @@ const quoteIdent = (name: string) => `"${name.replace(/"/g, '""')}"`;
  */
 export default async function setup(project: TestProject): Promise<() => Promise<void>> {
   const database = testDatabaseName();
-  const admin = new PrismaClient({ datasourceUrl: urlForDatabase('postgres') });
+  const admin = createPrismaClient(urlForDatabase('postgres'));
   try {
     const rows = await admin.$queryRaw<Array<{ exists: boolean }>>`
       SELECT EXISTS (SELECT 1 FROM pg_database WHERE datname = ${database}) AS exists`;
@@ -31,7 +31,7 @@ export default async function setup(project: TestProject): Promise<() => Promise
 
   return async () => {
     // Normally each file drops its own schema; this catches files that crashed.
-    const db = new PrismaClient({ datasourceUrl: TEST_DATABASE_URL });
+    const db = createPrismaClient(TEST_DATABASE_URL);
     try {
       const leftovers = await db.$queryRaw<Array<{ name: string }>>`
         SELECT nspname AS name FROM pg_namespace WHERE nspname LIKE ${`${SCHEMA_PREFIX}${runId}_%`}`;

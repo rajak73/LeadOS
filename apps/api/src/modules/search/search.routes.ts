@@ -1,11 +1,11 @@
 import { Router } from 'express';
-import type { Prisma } from '@prisma/client';
 import {
   searchQuerySchema,
   type DealStatus,
   type LeadStatus,
   type SearchResults,
 } from '@leados/shared';
+import type { Prisma } from '../../generated/prisma/client.js';
 import { ok, query } from '../../lib/http.js';
 import { fullName } from '../../lib/labels.js';
 import { prisma } from '../../lib/prisma.js';

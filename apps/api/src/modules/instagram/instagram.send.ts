@@ -1,4 +1,4 @@
-import { Prisma, type IgMessage } from '@prisma/client';
+import { Prisma, type IgMessage } from '../../generated/prisma/client.js';
 import { logger } from '../../lib/logger.js';
 import { withLock } from '../../lib/lock.js';
 import { prisma } from '../../lib/prisma.js';

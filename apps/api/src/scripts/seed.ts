@@ -5,8 +5,8 @@
  * Refuses to run in production unless `--force` is given.
  */
 import crypto from 'node:crypto';
-import type { Prisma } from '@prisma/client';
 import { env, isProduction } from '../config/env.js';
+import type { Prisma } from '../generated/prisma/client.js';
 import { encryptSecret } from '../lib/crypto.js';
 import { hashPassword } from '../lib/password.js';
 import { prisma, type Tx } from '../lib/prisma.js';

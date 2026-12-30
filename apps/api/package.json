@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "postinstall": "prisma generate --schema=../../prisma/schema.prisma",
+    "postinstall": "prisma generate --config=../../prisma.config.ts",
     "db:migrate": "tsx --env-file-if-exists=../../.env src/scripts/migrate.ts",
     "db:migrate:create": "tsx --env-file-if-exists=../../.env src/scripts/migrate.ts --create",
     "db:seed": "tsx --env-file-if-exists=../../.env src/scripts/seed.ts",
@@ -20,7 +20,8 @@
   },
   "dependencies": {
     "@leados/shared": "workspace:*",
-    "@prisma/client": "^6.19.3",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "bcryptjs": "^3.0.3",
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
@@ -34,7 +35,7 @@
     "openai": "^6.49.0",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
-    "prisma": "^6.19.3",
+    "prisma": "^7.10.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

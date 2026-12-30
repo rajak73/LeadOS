@@ -1,4 +1,3 @@
-import type { Prisma, Workflow as WorkflowRow } from '@prisma/client';
 import {
   workflowDefinitionSchema,
   type WorkflowAction,
@@ -6,6 +5,7 @@ import {
   type WorkflowDefinition,
   type WorkflowTrigger,
 } from '@leados/shared';
+import type { Prisma, Workflow as WorkflowRow } from '../../generated/prisma/client.js';
 import type { Actor } from '../../lib/auth.js';
 import { type DomainEvent, type EventType, on } from '../../lib/events.js';
 import { AppError } from '../../lib/errors.js';

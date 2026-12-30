@@ -177,10 +177,8 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): Env {
   if (!nodeEnvSet) {
     console.warn('NODE_ENV is not set; running with production settings.');
   }
-  // prisma/schema.prisma references DATABASE_DIRECT_URL, so it must exist for the Prisma CLI.
   const databaseUrl = withDefaultUser(raw.DATABASE_URL);
   const directUrl = withDefaultUser(raw.DATABASE_DIRECT_URL ?? raw.DATABASE_URL);
-  if (source === process.env) process.env.DATABASE_DIRECT_URL = directUrl;
   return {
     ...raw,
     NODE_ENV: nodeEnv,

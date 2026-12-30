@@ -14,7 +14,6 @@
  * mapped to the closest one and listed in the summary.
  */
 import crypto from 'node:crypto';
-import { Prisma, PrismaClient } from '@prisma/client';
 import {
   DEAL_STATUSES,
   LEAD_SOURCES,
@@ -25,6 +24,8 @@ import {
   workflowDefinitionSchema,
 } from '@leados/shared';
 import { env, withDefaultUser } from '../config/env.js';
+import { Prisma, type PrismaClient } from '../generated/prisma/client.js';
+import { createPrismaClient } from '../lib/prisma-client.js';
 import { prisma, type Tx } from '../lib/prisma.js';
 import { SETTINGS_ID } from '../modules/settings/index.js';
 
@@ -672,7 +673,7 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const legacy = new PrismaClient({ datasourceUrl: withDefaultUser(legacyUrl) });
+  const legacy = createPrismaClient(withDefaultUser(legacyUrl));
   try {
     const existing = await prisma.user.count().catch(() => {
       console.error('The target database has no tables yet. Run `pnpm db:migrate` first.');

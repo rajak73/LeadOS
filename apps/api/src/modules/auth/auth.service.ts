@@ -1,5 +1,4 @@
 import crypto from 'node:crypto';
-import type { User as UserRow } from '@prisma/client';
 import {
   ErrorCode,
   type AuthSession,
@@ -11,6 +10,7 @@ import {
   type User,
   type UserRole,
 } from '@leados/shared';
+import type { User as UserRow } from '../../generated/prisma/client.js';
 import { ACCESS_TOKEN_TTL_SECONDS, signAccessToken } from '../../lib/auth.js';
 import { AppError, conflict, fieldError, notFound, unauthorized } from '../../lib/errors.js';
 import { getDummyHash, hashPassword, verifyPassword } from '../../lib/password.js';
