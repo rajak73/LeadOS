@@ -157,6 +157,6 @@ In production the API logs a warning at start-up when `TRUST_PROXY` is not set.
 apps/api         Express API: src/modules/<area>/ (routes + service), src/lib/ (shared helpers)
 apps/web         React app: src/features/<area>/ (pages), src/components/ui/ (design system)
 packages/shared  Enums, zod validation schemas and API types used by both apps
-prisma/          Database schema and migrations
+prisma/          Database schema and migrations (Prisma CLI settings: prisma.config.ts)
 docs/API.md      API reference
 ```

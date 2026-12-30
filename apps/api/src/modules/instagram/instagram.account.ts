@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
-import type { IgAccount } from '@prisma/client';
 import { ErrorCode, type ConnectInstagramInput, type InstagramStatus } from '@leados/shared';
 import { env } from '../../config/env.js';
+import type { IgAccount } from '../../generated/prisma/client.js';
 import { decryptSecret, encryptSecret } from '../../lib/crypto.js';
 import { AppError, conflict } from '../../lib/errors.js';
 import { logger } from '../../lib/logger.js';

@@ -1,10 +1,10 @@
 import type { ActivityType, CreateLeadInput } from '@leados/shared';
+import type { Prisma } from '../../generated/prisma/client.js';
 import { recordActivity } from '../../lib/activity.js';
 import { logger } from '../../lib/logger.js';
 import { prisma } from '../../lib/prisma.js';
 import { asAttachments } from '../../lib/serializers.js';
 import { createLead } from '../leads/index.js';
-import type { Prisma } from '@prisma/client';
 
 /** Lock keys: one per Instagram user (webhook processing) and one per conversation (sending). */
 export const userLock = (igsid: string) => `ig-user:${igsid}`;

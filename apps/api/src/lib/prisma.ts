@@ -1,12 +1,13 @@
-import { Prisma, PrismaClient } from '@prisma/client';
 import { env } from '../config/env.js';
+import { Prisma, type PrismaClient } from '../generated/prisma/client.js';
 import { logger } from './logger.js';
+import { createPrismaClient } from './prisma-client.js';
 
 /**
  * One client (and connection pool) per process. Inside an interactive transaction always use
  * the `tx` handle: the global client runs on another connection, outside the transaction.
  */
-export const prisma = new PrismaClient({ datasourceUrl: env.DATABASE_URL });
+export const prisma = createPrismaClient(env.DATABASE_URL);
 
 export type Tx = Omit<
   PrismaClient,

@@ -1,4 +1,3 @@
-import type { Prisma } from '@prisma/client';
 import type {
   Contact,
   ContactDetail,
@@ -7,6 +6,7 @@ import type {
   PageMeta,
   UpdateContactInput,
 } from '@leados/shared';
+import type { Prisma } from '../../generated/prisma/client.js';
 import { recordActivity } from '../../lib/activity.js';
 import type { Actor } from '../../lib/auth.js';
 import { notFound } from '../../lib/errors.js';

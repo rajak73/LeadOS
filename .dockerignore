@@ -10,6 +10,7 @@
 .husky
 prisma/data
 apps/api/tests/.tmp
+apps/api/src/generated
 **/*.db
 **/*.db-journal
 **/*.log

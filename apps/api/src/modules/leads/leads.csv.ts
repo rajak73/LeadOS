@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
 import { parse as parseCsv } from 'csv-parse/sync';
 import { stringify } from 'csv-stringify/sync';
-import type { Prisma } from '@prisma/client';
 import { ErrorCode, createLeadSchema, type ImportResult, type LeadListQuery } from '@leados/shared';
+import type { Prisma } from '../../generated/prisma/client.js';
 import type { Actor } from '../../lib/auth.js';
 import { AppError } from '../../lib/errors.js';
 import { emitAll } from '../../lib/events.js';

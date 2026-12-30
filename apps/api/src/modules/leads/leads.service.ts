@@ -1,4 +1,3 @@
-import type { Prisma } from '@prisma/client';
 import type {
   BulkLeadsInput,
   Contact,
@@ -12,6 +11,7 @@ import type {
   PageMeta,
   UpdateLeadInput,
 } from '@leados/shared';
+import type { Prisma } from '../../generated/prisma/client.js';
 import { recordActivity } from '../../lib/activity.js';
 import { type Actor, isAdmin } from '../../lib/auth.js';
 import { type DomainEvent, emitAll } from '../../lib/events.js';

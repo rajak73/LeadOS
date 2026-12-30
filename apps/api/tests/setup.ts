@@ -16,11 +16,11 @@ const schema = [
 const url = urlForSchema(schema);
 
 const cli = createRequire(import.meta.url).resolve('prisma/build/index.js');
-const schemaFile = path.resolve(
+const config = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  '../../../prisma/schema.prisma',
+  '../../../prisma.config.ts',
 );
-execFileSync(process.execPath, [cli, 'migrate', 'deploy', `--schema=${schemaFile}`], {
+execFileSync(process.execPath, [cli, 'migrate', 'deploy', `--config=${config}`], {
   env: {
     ...process.env,
     DATABASE_URL: url,

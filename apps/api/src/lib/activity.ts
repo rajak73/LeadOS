@@ -1,5 +1,5 @@
-import type { Prisma } from '@prisma/client';
 import type { ActivityType } from '@leados/shared';
+import type { Prisma } from '../generated/prisma/client.js';
 import type { Tx } from './prisma.js';
 
 export interface ActivityInput {

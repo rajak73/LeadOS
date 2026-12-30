@@ -1,8 +1,8 @@
 import type { ErrorRequestHandler, RequestHandler } from 'express';
 import { MulterError } from 'multer';
-import { Prisma } from '@prisma/client';
 import { ERROR_STATUS, ErrorCode, type ErrorEnvelope } from '@leados/shared';
 import { ZodError } from 'zod';
+import { Prisma } from '../generated/prisma/client.js';
 import { AppError } from './errors.js';
 import { logger } from './logger.js';
 
