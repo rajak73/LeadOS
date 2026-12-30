@@ -24,9 +24,10 @@ export function createPrismaClient(url: string): PrismaClient {
       // Keep idle connections for 5 minutes like the Prisma 6 engine did (node-postgres: 10 s),
       // so a quiet API doesn't reconnect for every request.
       idleTimeoutMillis: 300_000,
-      // Raw SQL is unqualified, so point the search path at the schema as well. Only set when
-      // asked for: poolers such as Neon's reject the `options` startup parameter.
-      ...(schema && { options: `-c search_path="${schema}"` }),
+      // Raw SQL is unqualified, so point the search path at the schema as well. Only for a
+      // non-default schema: poolers such as Neon's reject the `options` startup parameter, and
+      // `?schema=public`, common in Prisma URLs, is already the default search path.
+      ...(schema && schema !== 'public' && { options: `-c search_path="${schema}"` }),
     },
     { schema },
   );
